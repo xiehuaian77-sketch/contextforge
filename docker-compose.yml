@@ -1,0 +1,16 @@
+# ContextForge 一键部署（docker compose）
+# 用法：
+#   docker compose up -d --build
+# 访问 http://localhost:3000
+services:
+  contextforge:
+    build: .
+    container_name: contextforge
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      # 在这里填入你的真实 Gemini Key（可选；也可在 UI 中配置自定义 API Key）
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped
